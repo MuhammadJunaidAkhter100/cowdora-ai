@@ -1,0 +1,38 @@
+project_id = "uzpcizqamedncddsluqo"
+
+[functions.realtime-session]
+verify_jwt = false
+
+[functions.twitch-oauth-callback]
+verify_jwt = false
+
+[functions.twitch-chat-relay]
+verify_jwt = false
+
+[functions.twitch-stream-data]
+verify_jwt = false
+
+# Twitch Extension public endpoints
+[functions.twitch-ext-auth]
+verify_jwt = false
+
+[functions.twitch-ext-state]
+verify_jwt = false
+
+[functions.twitch-ext-sentiment]
+verify_jwt = false
+
+[functions.twitch-ext-config]
+verify_jwt = false
+
+[functions.twitch-ext-vote]
+verify_jwt = false
+
+[functions.twitch-ext-redeem]
+verify_jwt = false
+
+[functions.ai-engagement-assistant]
+verify_jwt = false
+
+[functions.health]
+verify_jwt = false
