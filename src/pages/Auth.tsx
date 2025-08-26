@@ -7,7 +7,7 @@ import { GamingButton } from "@/components/ui/gaming-button";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 
-import { signIn, signUp } from "@/api/auth";
+import { login, register } from "@/api/auth";
 import { getSession } from "@/lib/token";
 
 const Auth: React.FC = () => {
@@ -38,7 +38,7 @@ const Auth: React.FC = () => {
 
     try {
       if (mode === "signin") {
-        const { error } = await signIn(email.trim(), password);
+        const { error } = await login(email.trim(), password);
         if (error) setError(error);
         else navigate("/dashboard", { replace: true });
       } else {
@@ -46,7 +46,7 @@ const Auth: React.FC = () => {
         if (!firstName.trim() || !lastName.trim()) {
           setError("Please provide your first and last name.");
         } else {
-          const { error } = await signUp(
+          const { error } = await register(
             email.trim(),
             password,
             firstName.trim(),

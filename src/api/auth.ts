@@ -2,7 +2,7 @@
 import { API_BASE_URL, api, saveSession, clearSession, ApiUser } from "@/lib/authClient";
 import axios from "axios";
 
-export async function signIn(email: string, password: string): Promise<{ error?: string }> {
+export async function login(email: string, password: string): Promise<{ error?: string }> {
   try {
     const { data } = await axios.post(`${API_BASE_URL}/auth/login/`, { email, password });
     const user: ApiUser | undefined = data?.user;
@@ -18,7 +18,7 @@ export async function signIn(email: string, password: string): Promise<{ error?:
   }
 }
 
-export async function signUp(email: string, password: string, first = "", last = ""): Promise<{ error?: string }> {
+export async function register(email: string, password: string, first = "", last = ""): Promise<{ error?: string }> {
   try {
     const fd = new FormData();
     fd.append("email", email);
